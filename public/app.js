@@ -5,6 +5,8 @@ var NAME = { zh: '中文', es: 'Español', en: 'English' };
 var BCP = { zh: 'zh-CN', es: 'es-US', en: 'en-US' };
 // who listens to whom: Chinese speaker → read Spanish; Spanish/English speaker → read Chinese
 var LISTEN = { zh: 'es', es: 'zh', en: 'zh' };
+// 3D icons (Microsoft Fluent Emoji, MIT) served from icons.json
+var IC_SAY = '<img class="ic" src="/i/speaker.png" alt="">', IC_SHOW = '<img class="ic" src="/i/phone.png" alt="">';
 
 // ---------- storage (best effort) ----------
 function load(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -75,9 +77,9 @@ function msgEl(m) {
     '<div class="main"><span class="tag ' + o[0] + '">' + NAME[o[0]] + '</span>' + esc(m[o[0]]) + '</div>' +
     '<div class="sub"><span class="tag ' + o[1] + '">' + NAME[o[1]] + '</span>' + esc(m[o[1]]) + '</div>' +
     '<div class="acts">' +
-      '<button data-a="say" data-l="' + o[0] + '">🔊 ' + NAME[o[0]] + '</button>' +
-      '<button data-a="say" data-l="' + m.src + '">🔊 ' + NAME[m.src] + '</button>' +
-      '<button data-a="show">⛶ 给他看 / Mostrar</button>' +
+      '<button data-a="say" data-l="' + o[0] + '">' + IC_SAY + ' ' + NAME[o[0]] + '</button>' +
+      '<button data-a="say" data-l="' + m.src + '">' + IC_SAY + ' ' + NAME[m.src] + '</button>' +
+      '<button data-a="show">' + IC_SHOW + ' 给他看 / Mostrar</button>' +
     '</div>';
   d.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -257,7 +259,7 @@ function paintPhrases() {
   $('plist').innerHTML = list.length ? list.map(function (p) {
     var i = PHRASES.indexOf(p);
     return '<div class="ph"><div class="t"><div class="es">' + esc(p[3]) + '</div><div class="zh">' + esc(p[1]) + '</div><div class="en">' + esc(p[2]) + '</div></div>' +
-      '<button data-i="' + i + '" data-a="say" aria-label="朗读">🔊</button><button data-i="' + i + '" data-a="show" aria-label="全屏">⛶</button></div>';
+      '<button data-i="' + i + '" data-a="say" aria-label="朗读">' + IC_SAY + '</button><button data-i="' + i + '" data-a="show" aria-label="全屏">' + IC_SHOW + '</button></div>';
   }).join('') : '<div class="empty">没找到 / No hay resultados</div>';
 }
 $('cats').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; paintCats(); paintPhrases(); });

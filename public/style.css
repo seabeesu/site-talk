@@ -13,6 +13,7 @@ body{background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMac
   display:flex;flex-direction:column;min-height:100dvh}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 [hidden]{display:none!important}
+.ic{width:1.2em;height:1.2em;vertical-align:-.22em}
 
 .top{position:sticky;top:0;z-index:5;background:var(--zh);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 0}
 .brand{display:flex;align-items:center;gap:10px}

@@ -33,7 +33,7 @@ const fake = http.createServer((req, res) => {
   const B = 'http://127.0.0.1:5998';
 
   // static
-  for (const p of ['/', '/app.js', '/style.css', '/phrases.js', '/sw.js', '/manifest.webmanifest', '/icon-192.png']) {
+  for (const p of ['/', '/app.js', '/style.css', '/phrases.js', '/sw.js', '/manifest.webmanifest', '/icon-192.png', '/i/speaker.png', '/i/phone.png']) {
     const r = await fetch(B + p); assert.equal(r.status, 200, p);
   }
   assert.equal((await fetch(B + '/../server.js')).status, 404);
