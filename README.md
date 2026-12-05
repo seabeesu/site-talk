@@ -20,6 +20,7 @@ Env:
 - `server.js` — static files + `/api/voice` (audio → text → 3 languages), `/api/text`, `/api/tts`
 - `public/` — phone UI (PWA: add to home screen; phrasebook works offline)
 - `public/phrases.js` — preset phrases, edit freely
+- `ARCHITECTURE.md` — 结构图（改结构先在 `docs/adr/` 写改动记录，业主同意后再动手）
 - `icons.json` — PNG icons stored as base64: the app icon, plus the 3D button icons under `/i/` (Microsoft Fluent Emoji, MIT, see `ICONS-LICENSE.txt`)
 
 Nothing is saved on the server; history stays on the phone.
